@@ -12,6 +12,9 @@ checks the measurable parts before the author pastes it.
 The brand comes from `brand-profile.md` (template: `templates/brand-profile.md`; fill it with
 `newsroom-setup`). Nothing about voice, audience or CTA is hard-coded here.
 
+Paths that start with `skills/` mean the folder this pack's skills are installed in, for example
+`~/.claude/skills/`. Run the commands from the folder that holds the owner's files.
+
 ## Inputs
 
 - The topic, and what the article has to do: reach, trust, shares or teaching one skill.
@@ -35,6 +38,8 @@ cannot work without: audience, author voice, banned words, CTA url, what counts 
    | teach one skill | Before and after |
 
    Write one line on why this format. If two fit, take the one whose proof you actually have.
+   The five formats and the seven levers are a shipped example. To derive your own from your
+   best pieces, see `docs/build-your-own-canon.md` in the pack repo.
 
 2. **Collect the figures first.** Climb `references/source-ladder.md` and log every figure in
    `sources.md` before drafting. A technical or niche topic needs current, named tools and real

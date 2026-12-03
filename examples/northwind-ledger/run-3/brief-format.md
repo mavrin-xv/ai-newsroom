@@ -74,6 +74,11 @@ For owners deciding whether to switch. Starting numbers, what changed, end numbe
 - h2_max: 5
 - requires: The starting point, The result
 
+### x-article
+Long version for X. System format: one case, four steps, the checklist to copy.
+- words: 450-1500
+- h2_max: 7
+
 ### Channels
 
 - title_max: 70

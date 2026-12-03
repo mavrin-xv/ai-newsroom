@@ -10,13 +10,15 @@ Question you answer: does the draft follow the house structure for its format, i
 Grade each item PASS or FAIL with the line number:
 
 1. **Title.** Says the outcome or the problem. No "Introduction to", "Guide to", "Everything you
-   need to know", "Ultimate". Fits the title limit in the Channels section.
+   need to know", "Ultimate" (or the `title_banned_openers` list, if the profile has a House rules
+   section). Fits the title limit in the Channels section.
 2. **Description / dek.** Present, fits the length limit in the Channels section, and is a
    sentence a reader would click, not a keyword list.
 3. **Summary block.** If the format asks for one (TL;DR, key takeaways): 3 to 6 bullets, each one a
    conclusion, not a topic ("Retries double cost past 3 attempts", not "About retries").
 4. **Headings.** Within the H2 limit for the format. No H2 called Introduction, Overview,
-   Conclusion or Final thoughts. Headings say what the section proves.
+   Conclusion or Final thoughts (or the `banned_h2` list in House rules). Headings say what the
+   section proves.
 5. **Template.** The sections the format requires (Formats section of the profile) are present
    and in order.
 6. **Hook.** The first two sentences do one of three jobs: a specific number, a failure the reader

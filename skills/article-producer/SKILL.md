@@ -12,6 +12,12 @@ not exist. This skill runs the whole line, with a script at each step that can b
 The brand comes from `brand-profile.md` (template: `templates/brand-profile.md`; fill it with
 `newsroom-setup`).
 
+Paths that start with `skills/` mean the folder this pack's skills are installed in, for example
+`~/.claude/skills/`. Run the commands from the folder that holds the owner's files.
+
+The format blocks and limits in the template profile are a shipped example. To set them from
+your own best articles, see `docs/build-your-own-canon.md` in the pack repo.
+
 ## Inputs
 
 - A topic or a source: notes, a transcript, a rough draft, a product change.

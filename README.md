@@ -17,10 +17,23 @@ git clone https://github.com/mavrin-xv/ai-newsroom && cd ai-newsroom
 ```
 
 <!-- install-notes:start -->
-Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/ai-newsroom` and then `/plugin install ai-newsroom@ai-newsroom`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
+Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/ai-newsroom` and then `/plugin install ai-newsroom@ai-newsroom`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory side by side (Codex CLI: `~/.codex/skills/`), then copy `templates/` into each copied skill folder, which is what `install.sh` does. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
 <!-- install-notes:end -->
 
 Then tell your agent: `set up my brand for the newsroom`, then `write a guide on <topic>` or `run the editors on draft.md`.
+
+## For agents: start here
+
+You were given this repository and asked to set it up for someone. It needs Python 3.8+ and nothing else: no keys, no network.
+
+1. **Install** with `./install.sh` (or the manual copy above) and keep the clone: the worked example in `examples/` is not installed. In every `SKILL.md`, a path that starts with `skills/` means the folder the skills were installed in, so `skills/newsroom-review/scripts` becomes `~/.claude/skills/newsroom-review/scripts` (or `.claude/skills/...` after `--project`, or `~/.codex/skills/...`).
+2. **Prove it works** by running the Quick start command below from the clone. It must print `11 FAIL, 2 PASS`.
+3. **Read** `skills/newsroom-setup/SKILL.md` first, then `skills/newsroom-review/SKILL.md`. Read `article-producer` or `x-article` only when the owner wants a new piece written.
+4. **Ask the owner** for: who reads the articles and the words those readers use, the formats they publish with word limits, every figure they want to quote with its source and date, the pages you may link to, the one call to action and its url, and 5 or more unedited writing samples per author.
+5. **Fill the slots** in their working folder: `brand-profile.md` and `sources.md`, copied from `templates/` in any installed skill folder, plus one voice profile per author. Mark every line you inferred with `(inferred)` until the owner confirms it.
+6. **Check** with `structure_lint.py` on one of the owner's drafts and their profile, then run `newsroom-review` on it. Each editor runs as a separate subagent; an agent without subagents runs them one after another and says so in the review.
+
+To replace the shipped word bands, title rules, X formats and editor checklists with the owner's own, follow [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
 
 ---
 
@@ -30,7 +43,7 @@ Then tell your agent: `set up my brand for the newsroom`, then `write a guide on
 |---|---|
 | One reviewer, one blind spot | Five editors in separate contexts, each with its own lane and only the profile sections that lane needs; none sees another's verdict |
 | Five opinions, no decision | `review_run.py merge` dedupes findings across editors, checks every quoted line is really in the draft, proposes a verdict; the chief editor resolves conflicts by a fixed order of precedence |
-| Figures nobody can trace | `claims_scan.py` lists every number, superlative and absolute and matches it against the Proof table and `sources.md`; the claims editor audits the rest |
+| Figures nobody can trace | `claims_scan.py` lists every number, superlative and absolute and matches it against `sources.md`, where every Proof table figure is logged; the claims editor audits the rest |
 | "It reads fine" but breaks the house rules | `structure_lint.py` measures title, description, summary block, H2 count, required sections, hook, paragraph length, word band, CTA count and banned words from the profile |
 | The author's voice drifts into generic AI | Voice profiles built from 5 or more real samples; the voice editor grades against them, not against taste |
 | Review rounds that never end | Each round is merged against the last (`--prev`): resolved, still open, new; a minor ledger that never re-raises; a round cap |
@@ -100,6 +113,10 @@ The same draft after three review rounds (`draft-v3.md`) gives `0 FAIL, 13 PASS`
 
 The scripts do the counting, so the editors spend their attention on judgement. The chief editor may move the proposed verdict one step and must say why.
 
+## Make it yours
+
+The scripts, the blind panel and the round loop are the skeleton. The word bands, the banned title openers and section names, the five X formats, the seven levers and the editors' checklists are a shipped example of one desk's taste. `docs/build-your-own-canon.md` shows how to rebuild each of them from 5 to 10 of your own best articles and test the result on pieces you held back. Everything you change lands in `brand-profile.md` or in a reference file; no script needs editing.
+
 ## Configure
 
 Everything brand-specific lives in `brand-profile.md` (template in `templates/`). Lines of the form `- key: value` are read by the scripts.
@@ -110,6 +127,7 @@ Everything brand-specific lives in `brand-profile.md` (template in `templates/`)
 | Title and description length, sentences per paragraph | `## Channels` | 70, 155, 4 |
 | CTA url and how many times per article | `## CTA` (`url`, `max`) | none, 2 |
 | Banned words | `## Banned` | none |
+| Banned title openers and H2 names, summary headings, weak openers, padding words | `## House rules` (optional; `title_banned_openers`, `banned_h2`, `summary_headings`, `weak_openers`, `padding`) | the lists built into `structure_lint.py` |
 | Allowed links | `## Links` | none |
 | Recommended findings that still allow SHIP | `review_run.py merge --recommended-limit` | under 5 |
 | Blocking findings that force REWRITE | `review_run.py merge --rewrite-at` | 3 |

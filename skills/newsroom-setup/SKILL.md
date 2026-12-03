@@ -16,6 +16,10 @@ makes it enforce something nobody decided.
 `templates/brand-profile.md`. Keep its H2 names exactly; the scripts and the editor briefs find
 sections by name.
 
+The numbers and lists in the template (word bands, title length, House rules lists) are a shipped
+example. Where the owner has published articles, take the values from those instead: see
+`docs/build-your-own-canon.md` in the pack repo.
+
 ## Procedure
 
 ### 1. Collect what already exists
@@ -44,6 +48,7 @@ a question the material already answered.
 | Formats | Which kinds of article do you publish? For each: the word range, how many sections at most, whether it opens with a summary, which section must always be there. |
 | Channels | Where is it published? Title and description length limits? Any platform rules (disclosure, link limits, image ratio)? |
 | Banned | Which words never ship? |
+| House rules (optional) | Which title openers and section names do you never publish? Which headings mark your summary block? Fill only the lists the owner has an opinion on; delete the other lines so the built-in lists apply. |
 | Proof | Which figures can we use? For each: what it measures, where it comes from, the date. |
 | Links | Which URLs may an article link to? |
 | CTA | The one action you want from a reader, its URL, how many times per article at most. |
@@ -75,10 +80,11 @@ voice editor will flag the gap instead of pretending it is closed.
 ### 4. Check it
 
 ```bash
-python3 skills/newsroom-review/scripts/structure_lint.py examples/northwind-ledger/draft-v1.md --profile brand-profile.md --format guide
+python3 skills/newsroom-review/scripts/structure_lint.py draft.md --profile brand-profile.md --format guide
 ```
 
-Any draft will do. If the script errors on a format, a `- key: value` line is malformed or a
+`skills/` is the folder the skills are installed in. Any draft of the owner's will do; with none
+at hand, use `examples/northwind-ledger/draft-v1.md` from the pack's clone. If the script errors on a format, a `- key: value` line is malformed or a
 format heading is missing. Then show the owner the file and every `(inferred)` line, and remove
 the marker on each line they confirm.
 

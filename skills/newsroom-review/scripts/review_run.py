@@ -145,7 +145,7 @@ def cmd_packet(a):
         if e == "voice":
             parts.append(f"- Author to grade against: {a.author or 'not given: infer it from the Voices section and say so'}")
         parts.append("\n## Brand profile (the sections your lane needs)\n")
-        for s in SECTIONS[e]:
+        for s in SECTIONS[e] + (["House rules"] if e == "structure" and prof.get("House rules") else []):
             body = prof.get(s)
             parts.append(f"### {s}\n\n{body if body else '(empty in this profile: say what you could not check)'}\n")
         for f in attach.get(e, []):

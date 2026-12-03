@@ -6,11 +6,14 @@ in `sources.md` (template: `templates/sources.md`). A figure without a row is cu
 
 | Rung | Source | How to cite it in the sentence |
 |---|---|---|
-| 1 | Primary data: your own logs and pilots, official docs, specs, regulator or government statistics | "(our pilot, 14 firms, April 2026)" or a link |
+| 1 | Primary data: your own logs, pilots and counts with a line of method; official docs, specs, filings, regulator or government statistics | "(our pilot, 14 firms, April 2026)", "we counted 40 forum threads, November 2026", or a link |
 | 2 | Large independent studies with a stated method and sample | "(<publisher>, <year>, n = <sample>)" |
-| 3 | Industry associations and foundation reports | name the body and the year |
-| 4 | Vendor data | label it in the sentence: "per <vendor>'s own survey" |
-| 5 | Your own count, done for this piece | one line of method: "we counted 40 forum threads, November 2026" |
+| 3 | Industry associations and foundation reports; a named expert or a reputable outlet citing the primary | name the body and the year, and link the primary when it is public |
+| 4 | Vendor data or a survey with a stated sample | label it in the sentence: "per <vendor>'s own survey" |
+| 5 | Anything else: no traceable origin, no method, no sample | does not ship. Trace it to a higher rung or cut the figure |
+
+Your own count done for this piece is rung 1 only when the sentence carries its method. Without
+the method it is rung 5.
 
 One link per paragraph at most.
 

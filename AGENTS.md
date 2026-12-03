@@ -2,6 +2,8 @@
 
 Notes for coding agents (Claude Code, Codex, Cursor, others) working on this repository.
 
+If you were asked to install this pack or use it for someone's own brand, this file is not your entry point: follow `## For agents: start here` in [README.md](README.md).
+
 ## What this is
 
 Four Agent Skills for an editorial desk: `newsroom-setup` writes the brand profile, `article-producer` and `x-article` write, `newsroom-review` runs five blind editors and a chief editor. The product is the `SKILL.md` text plus small Python scripts. No server, no database, no network calls.
@@ -11,7 +13,8 @@ Four Agent Skills for an editorial desk: `newsroom-setup` writes the brand profi
 - `skills/<name>/SKILL.md`: what the agent does and when. Frontmatter has `name` (same as the folder) and `description` only. Under 500 lines; long material goes in `references/`.
 - `skills/newsroom-review/scripts/newsroom_profile.py`: the shared parser for `brand-profile.md`. The other skills import it from `../../newsroom-review/scripts`, so the skills must be installed side by side.
 - `skills/newsroom-review/references/editors.md`: the five editor lanes. Each editor gets only its brief from `review_run.py packet`, never another editor's verdict.
-- `templates/`: `brand-profile.md` and `sources.md`. Keep the H2 names; the scripts find sections by name.
+- `templates/`: `brand-profile.md` and `sources.md`. Keep the H2 names; the scripts find sections by name. The optional `## House rules` section of the profile overrides the word lists in `structure_lint.py`; the built-in lists stay in the script as defaults.
+- `docs/build-your-own-canon.md`: how a user replaces the shipped formats, limits, lists and editor checklists with their own.
 - `examples/northwind-ledger/`: an invented bookkeeping company. `draft-v1.md` is flawed on purpose and `fields.md` holds one duplicate title variant on purpose. Do not fix them. `run-1/` to `run-3/` are real outputs of the review loop.
 
 ## Rules

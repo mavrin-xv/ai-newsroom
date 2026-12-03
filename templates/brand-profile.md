@@ -63,6 +63,19 @@ Long-form on X. See the `x-article` skill for the skeleton.
 - paragraph_max_sentences: 4
 - Where it is published, and any platform rules (disclosure lines, link limits, image ratios).
 
+## House rules
+
+Optional. The word lists `structure_lint.py` checks, one comma-separated line per list. The values
+below are the script's built-in defaults, shipped as an example: replace them with your own (see
+`docs/build-your-own-canon.md` in the pack repo). Delete a line to keep the built-in list. The
+structure editor reads this section too.
+
+- title_banned_openers: introduction to, guide to, the ultimate, ultimate guide, everything you need to know, a complete guide, all about
+- banned_h2: introduction, intro, overview, conclusion, conclusions, final thoughts, summary, wrapping up, in conclusion
+- summary_headings: tl;dr, tldr, key takeaways, in short, the short version, summary
+- weak_openers: in today's, in this article, in this post, in this guide, let's dive, let's explore, let's talk, have you ever, imagine
+- padding: Additionally, Moreover, Furthermore, It is worth noting, It's worth noting, Needless to say
+
 ## Voices
 
 One `###` block per author. Write it from 5 or more real samples, not from how the author

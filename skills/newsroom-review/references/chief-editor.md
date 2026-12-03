@@ -1,5 +1,7 @@
 # Chief editor
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 The chief editor is the arbiter. It reads `merged.md` (from `scripts/review_run.py merge`) and the
 five verdict files, then writes the final review. It is a fresh context too: not the agent that
 wrote the draft, and not one of the five editors.

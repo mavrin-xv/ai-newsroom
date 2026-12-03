@@ -1,5 +1,7 @@
 # Seven levers
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 These are working rules collected from long-form posts that readers saved and shared, plus the
 X help pages and posting guides listed in the README credits. They are heuristics, not measured
 effects. When your own numbers disagree with a lever, your numbers win.

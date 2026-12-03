@@ -2,6 +2,10 @@
 
 brand-profile.md keeps human prose and a few machine lines of the form `- key: value`.
 Only those lines are read here; everything else is for the editors.
+
+An optional `## House rules` section holds comma-separated word lists (`- banned_h2: a, b, c`).
+load() returns them under limits["house"]; structure_lint.py uses each list it finds in place of
+its built-in one. No section, or a missing key, means the built-in list applies.
 """
 import pathlib
 import re
@@ -31,7 +35,7 @@ def sections(md, level=2):
 
 def keyvals(text):
     kv = {}
-    for m in re.finditer(r"^\s*-\s*([a-z_]+)\s*:\s*(.+?)\s*$", text or "", re.M):
+    for m in re.finditer(r"^\s*-\s*([a-z][a-z0-9_]*)\s*:\s*(.+?)\s*$", text or "", re.M):
         kv[m.group(1)] = m.group(2)
     return kv
 
@@ -46,6 +50,7 @@ def load(profile_path, fmt=None):
     limits.update(keyvals(secs.get("Channels", "")))
     for k, v in keyvals(secs.get("CTA", "")).items():
         limits["cta_" + k] = v
+    limits["house"] = keyvals(secs.get("House rules", ""))
     limits["banned"] = [b.strip().strip('"').lower() for b in re.findall(r"^\s*-\s*(.+)$", secs.get("Banned", ""), re.M)
                         if ":" not in b[:15]]
     if fmt:

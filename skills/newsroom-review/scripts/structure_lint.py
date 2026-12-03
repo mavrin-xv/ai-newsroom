@@ -9,6 +9,12 @@ Limits come from the profile: `## Channels` (title_max, description_max,
 paragraph_max_sentences) and the `### <format>` block under `## Formats` (words, h2_max,
 summary_bullets, requires). Without a profile the defaults in newsroom_profile.py apply.
 
+The word lists behind the title, headings, summary, hook and padding checks are built in below.
+A profile may replace any of them in an optional `## House rules` section, one comma-separated
+line per list: title_banned_openers, banned_h2, summary_headings, weak_openers, padding.
+A list that is not in the profile keeps its built-in value. The definition-opener pattern
+("X is a ...") is always checked.
+
 Checks: title length and banned openers; description present and under the limit; summary block
 bullet count; H2 count and banned H2 names; opening line type; code fences without a language;
 images without alt text; long paragraphs; word band; required sections; a CTA link in the last
@@ -33,6 +39,27 @@ BAD_H2 = re.compile(r"^(introduction|intro|overview|conclusion|conclusions|final
 SUMMARY_H = re.compile(r"^(tl;?dr|key takeaways|in short|the short version|summary)\b", re.I)
 WEAK_OPEN = re.compile(r"^(in today's|in this (article|post|guide)|let's (dive|explore|talk)|have you ever|imagine|[A-Z][\w-]*( [\w-]+){0,3} (is|are|refers to) (a|an|the)\b)", re.I)
 PADDING = re.compile(r"\b(Additionally|Moreover|Furthermore|It is worth noting|It's worth noting|Needless to say)\b")
+DEFINITION_OPEN = r"[A-Z][\w-]*( [\w-]+){0,3} (is|are|refers to) (a|an|the)\b"
+
+
+def house_rules(house):
+    """Rebuild the five patterns from the profile's `## House rules` lists, where present."""
+    global BAD_TITLE, BAD_H2, SUMMARY_H, WEAK_OPEN, PADDING
+
+    def alt(key):
+        items = [x.strip() for x in str(house.get(key, "")).split(",") if x.strip()]
+        return "|".join(re.escape(x) for x in items)
+
+    if alt("title_banned_openers"):
+        BAD_TITLE = re.compile(r"^(an? )?(" + alt("title_banned_openers") + r")\b", re.I)
+    if alt("banned_h2"):
+        BAD_H2 = re.compile(r"^(" + alt("banned_h2") + r")\s*$", re.I)
+    if alt("summary_headings"):
+        SUMMARY_H = re.compile(r"^(" + alt("summary_headings") + r")\b", re.I)
+    if alt("weak_openers"):
+        WEAK_OPEN = re.compile(r"^(" + alt("weak_openers") + "|" + DEFINITION_OPEN + ")", re.I)
+    if alt("padding"):
+        PADDING = re.compile(r"\b(" + alt("padding") + r")\b")
 
 
 def main():
@@ -47,6 +74,7 @@ def main():
         print(f"not found: {p}", file=sys.stderr)
         sys.exit(2)
     lim, _ = P.load(a.profile, a.format)
+    house_rules(lim.get("house", {}))
     d = P.parse_draft(p.read_text(encoding="utf-8"))
     lines, start = d["lines"], d["start"]
     rows = []

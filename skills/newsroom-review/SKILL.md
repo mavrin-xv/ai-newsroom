@@ -11,6 +11,9 @@ draft is ambiguous; the arbiter turns that into one list a writer can fix in one
 **Do not review the draft yourself first.** Your read anchors everything after it. Build the
 packet, spawn the editors, and read only what they return.
 
+Paths that start with `skills/` mean the folder this pack's skills are installed in, for example
+`~/.claude/skills/`. Run the commands from the folder that holds the owner's files.
+
 ## Inputs
 
 - The draft as a markdown file. Front matter `title:` and `description:` if the channel needs them.
@@ -107,6 +110,10 @@ review to a human. Five rounds without SHIP usually means the brief, not the dra
 | ICP | share test, the reader's words, segment clarity, admits limits | a fixable line that fails the share test |
 | Claims | every number, superlative and "studies show", classed SOURCED / NO-SOURCE / VAGUE / WRONG | a WRONG claim, an unsourced claim that carries the argument, a brand superlative without method |
 
+The five lanes, the checklist items and the verdict thresholds are a shipped example of one
+desk's taste. To rebuild them from your own articles and your own review history, see
+`docs/build-your-own-canon.md` in the pack repo.
+
 Full role texts: `references/editors.md`. To add a sixth editor (legal, accessibility, SEO), add an
 H2 to that file whose first word is the new key, add the key to `EDITORS` and `SECTIONS` in
 `scripts/review_run.py`, and pass `--editors`.
@@ -124,8 +131,9 @@ H2 to that file whose first word is the new key, add the key to `EDITORS` and `S
 ## Files
 
 - `scripts/review_run.py`: `packet` and `merge`.
-- `scripts/structure_lint.py`: the countable half of the structure checklist.
+- `scripts/structure_lint.py`: the countable half of the structure checklist. Its word lists can
+  be replaced in the profile's optional `## House rules` section.
 - `scripts/claims_scan.py`: the claims table, with sources-file and conflicting-figure checks.
 - `scripts/newsroom_profile.py`: reads limits from the profile (shared by the scripts).
 - `references/editors.md`, `references/chief-editor.md`, `references/verdict-format.md`.
-- Worked example: `examples/northwind-ledger/` (two rounds, real outputs).
+- Worked example: `examples/northwind-ledger/` (three rounds, real outputs; in the pack's clone, not installed).

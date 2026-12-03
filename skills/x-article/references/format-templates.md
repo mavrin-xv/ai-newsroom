@@ -1,5 +1,7 @@
 # Five X article formats
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 Pick one per article, by what the piece has to do. Mixing two (a list that turns into a story
 halfway) loses the reader who came for the first one.
 
